@@ -1,6 +1,7 @@
 import { Text, useTexture, RoundedBox } from "@react-three/drei"
 import { useFrame } from "@react-three/fiber";
 import { useRef, useState } from "react"
+import { useNavigate } from "react-router";
 import * as THREE from "three";
 
 type albumProps = {
@@ -8,13 +9,15 @@ type albumProps = {
     artist: string
     cover: string
     position: [number,number,number]
+    id: string
 }
 
-const Album = ({title,artist,cover,position}:albumProps) => {
+const Album = ({title,artist,cover,position, id}:albumProps) => {
 
   const [isHovered, setIsHovered] = useState<boolean>(false)
   const albumCover = useTexture(cover)
   const groupRef = useRef<THREE.Group>(null)
+  const navigate = useNavigate()
 
 useFrame((state) => {
   if (!groupRef.current) return
@@ -26,6 +29,7 @@ useFrame((state) => {
     <group ref={groupRef} position={position}>
       
        <RoundedBox
+         onClick={() => navigate(`/playlist/${id}`)}
          onPointerEnter={(event) => (event.stopPropagation(), setIsHovered(true))}
          onPointerLeave={() => setIsHovered(false)}
          args={[1.8, 0.18, 2]}
