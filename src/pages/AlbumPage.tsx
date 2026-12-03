@@ -19,6 +19,8 @@ const AlbumPage = () => {
             {playlistData.map((song) =>
            
               <Album 
+                key={song.id}
+                id={song.artist}
                 position={song.positionAlbum}
                 title={song.title}
                 artist={song.artist}

@@ -1,28 +1,34 @@
+import { useParams } from "react-router"
+import { playlistData } from "../data/playlistData"
 import { Canvas } from "@react-three/fiber"
 import ResponsiveCamera from "../components/ResponsiveCamera"
-import { playlistData } from "../data/playlistData"
 import Playlist from "../components/Playlist"
 
 
 const PlaylistPage = () => {
-    const base = import.meta.env.BASE_URL
+  const { id } = useParams()
+  const base = import.meta.env.BASE_URL
+
+  const playlistFind = playlistData.find(song => song.artist === id)
+
   return (
-  <div className="h-screen w-screen">
-      <Canvas>
-         <ResponsiveCamera position={[0,0,7]} />
+    <div className="h-dvh w-full overflow-hidden bg-black">
+      
+      <h3 className="text-white font-bold text-[12px] p-3">
+        {playlistFind?.artist}
+      </h3>
 
-         <ambientLight intensity={1.5} />
-         <directionalLight position={[3,8,5]} intensity={2}/>
-        
-         {playlistData.map((song) =>
-           <group key={song.id}
-             position={song.positionPlaylist}
-             rotation={song.rotation}
-             >
-             <Playlist cover={`${base}${song.coverSong}`} /> 
-          </group> )}
+      <div className=" h-[87vh] w-full">
+        <Canvas>
+          <ResponsiveCamera position={[0, 0, 10]} />
 
-      </Canvas>
+          <ambientLight intensity={1.5} />
+          <directionalLight position={[3, 8, 5]} intensity={2} />
+
+          <Playlist cover={`${base}${playlistFind?.coverSong}`} />
+        </Canvas>
+      </div>
+
     </div>
   )
 }
