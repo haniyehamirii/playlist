@@ -1,9 +1,7 @@
-type track = {
+export type track = {
     id: number
     name: string
     audio: string
-    position: [number,number,number],
-    rotation: [number,number,number]
 }
 
 
@@ -13,6 +11,7 @@ export type song = {
     artist: string
     coverAlbum: string
     coverSong: string
+    artistPic: string
     tracks: track[]
     positionAlbum: [number,number,number]
 }
