@@ -12,7 +12,7 @@ const ResponsiveCamera = ({
   const { size } = useThree()
   const cameraRef = useRef<PerspectiveCameraType>(null)
 
-  const isPhone = size.width < 440
+  const isPhone = size.width < 500
 
   useLayoutEffect(() => {
     cameraRef.current?.lookAt(0, 0, 0)

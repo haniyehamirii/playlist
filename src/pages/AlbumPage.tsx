@@ -9,7 +9,7 @@ const AlbumPage = () => {
   return (
     <div className="h-screen w-screen">
       <Canvas>
-         <ResponsiveCamera position={[3.4,4,6]}/>
+         <ResponsiveCamera position={[3.4,3.2,5]}/>
 
          <ambientLight intensity={1.5} />
          <directionalLight position={[3,8,5]} intensity={2}/>

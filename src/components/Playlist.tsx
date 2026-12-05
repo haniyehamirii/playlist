@@ -9,17 +9,17 @@ import { FaPlay } from "react-icons/fa6";
 const Playlist = ({cover}: {cover:string}) => {
   const coverSong = useTexture(cover)
   const {size} = useThree()
-  const isPhone = size.width < 440
+  const isPhone = size.width < 500
 
   return ( 
-   <group position={isPhone? [0,2,0] : [0,1.2,0]}>
+   <group>
      <mesh>
        <torusGeometry args={[1,0.6,13,100]} />
        <meshStandardMaterial map={coverSong} roughness={0.8}/>
      </mesh>
      
      <Html position={[-0.2,0.2,0]}>
-       <FaPlay size={isPhone ? 16 : 37} color="white" />
+       <FaPlay size={isPhone ? 23: 29} color="white" />
      </Html>
    </group>
   )
