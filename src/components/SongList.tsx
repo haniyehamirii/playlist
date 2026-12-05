@@ -9,16 +9,16 @@ type songListProps = {
 
 const SongList = ({cover,artist,track} : songListProps) => {
   return (
-    <div className='bg-[#ffffff] flex flex-col p-2 w-36 min-[365px]:w-43 rounded-3xl gap-2'>
+    <div className='bg-[#ffffff] flex flex-col p-2 w-52 min-[350px]:w-72 rounded-3xl gap-2'>
       {track?.map(data => 
       
-      <div key={data.id} className='bg-black rounded-full p-1  w-25 min-[365px]:w-32 flex items-center gap-1.5 relative'>
-       <img src={cover} alt={data.name} className="rounded-full w-6 h-6"/>
+      <div key={data.id} className='bg-black rounded-full p-1.5 w-[76%] min-[350px]:w-58 flex items-center gap-1.5 relative'>
+       <img src={cover} alt={data.name} className="rounded-full w-10 h-10"/>
        <div className="flex flex-col">
-        <h2 className="text-[8px] min-[365px]:text-[10px] font-bold">{data.name}</h2>
-        <span className="text-[8px] text-[#c5c3c3]">{artist}</span>
+        <h2 className="text-[14px] font-bold">{data.name}</h2>
+        <span className="text-[11px] text-[#c5c3c3]">{artist}</span>
        </div>
-       <div className="absolute -right-7"><FaCirclePlay size={25} color="black"/></div>
+       <div className="absolute -right-10"><FaCirclePlay size={35} color="black"/></div>
         
       </div>
 
