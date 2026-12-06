@@ -15,18 +15,17 @@ const PlaylistPage = () => {
 
   return (
     <div className="flex items-center pt-8 flex-col min-[500px]:gap-8 h-dvh w-full overflow-hidden bg-black ">
-
-      <div className=" flex items-center gap-2">
-        <img className="w-11 h-11 rounded-full"
+    
+      <div className=" flex items-center gap-1 bg-white rounded-full p-1 pr-4">
+        <img className="w-9 h-9 rounded-full"
           src={`${base}${playlistFind?.artistPic}`}
           alt={playlistFind?.artist} 
           />
-        <h3 className="font-bold text-[1.1rem]">
+        <h3 className="font-bold text-[14px] text-black">
          {playlistFind?.artist}
         </h3>
       </div>
-   
-
+    
      <div className="w-full h-[35vh] shrink-0">
        <Canvas>
          <ResponsiveCamera position={[0, 0, 4]} />
@@ -37,9 +36,12 @@ const PlaylistPage = () => {
          <Playlist cover={`${base}${playlistFind?.coverSong}`} />
        </Canvas>
       </div>
+        
      
+
+
       <div className=" w-full flex justify-center pb-6 min-[500px]:translate-y-3 min-[500px]:pb-0">
-        <div className="rounded-full p-3.5 px-6 text-[14px] font-bold text-center bg-[#ffffff] flex justify-center">
+        <div className="rounded-full p-3 px-4 text-[14px] font-bold text-center bg-[#ffffff] flex justify-center">
           <h2 className="text-black"> {playlistFind?.title}</h2>
         </div>
       </div>
