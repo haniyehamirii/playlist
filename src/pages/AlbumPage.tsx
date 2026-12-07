@@ -3,12 +3,13 @@ import ResponsiveCamera from "../components/ResponsiveCamera"
 import { playlistData } from "../data/playlistData"
 import Album from "../components/Album"
 import { Scroll, ScrollControls } from "@react-three/drei"
+import Nav from "../components/Nav"
 
 const AlbumPage = () => {
   const base = import.meta.env.BASE_URL
   return (
     <div className="h-screen w-screen">
-     
+      <Nav />
       <Canvas>
          <ResponsiveCamera position={[3.4,3.2,5]}/>
 
