@@ -7,6 +7,7 @@ import ListSong from "../components/SongList"
 
 
 
+
 const PlaylistPage = () => {
   const { id } = useParams()
   const base = import.meta.env.BASE_URL
@@ -26,9 +27,9 @@ const PlaylistPage = () => {
         </h3>
       </div>
     
-     <div className="w-full h-[35vh] shrink-0">
+     <div className="w-full h-[36vh] shrink-0">
        <Canvas>
-         <ResponsiveCamera position={[0, 0, 4]} />
+         <ResponsiveCamera position={[0, 0, 4.5]} />
  
          <ambientLight intensity={1.5} />
          <directionalLight position={[3, 8, 5]} intensity={2} />
