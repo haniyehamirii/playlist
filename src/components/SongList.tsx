@@ -5,10 +5,20 @@ type songListProps = {
   artist: string | undefined
   cover: string
   track: track[] | undefined
+  title: string | undefined
+  onSelectSong : (audio: string) => void
+ 
 }
 
-const SongList = ({cover,artist,track} : songListProps) => {
+const SongList = ({cover,artist,track ,title, onSelectSong} : songListProps) => {
   return (
+  <div className=" flex justify-center flex-col">
+    
+
+     <div className="flex items-center justify-center pb-7">
+        <h2 className="text-black rounded-full w-33 p-3 text-[14px] font-bold text-center bg-[#ffffff]"> {title}</h2>
+     </div>
+
     <div className='bg-[#ffffff] flex flex-col p-2 w-52 min-[350px]:w-72 rounded-3xl gap-2'>
       {track?.map(data => 
       
@@ -18,7 +28,7 @@ const SongList = ({cover,artist,track} : songListProps) => {
         <h2 className="text-[14px] font-bold">{data.name}</h2>
         <span className="text-[11px] text-[#c5c3c3]">{artist}</span>
        </div>
-       <div className="absolute -right-10"><FaCirclePlay size={35} color="black"/></div>
+       <button onClick={() => onSelectSong(data.audio)}  className="absolute -right-10"><FaCirclePlay size={35} color="black"/></button>
         
       </div>
 
@@ -27,6 +37,7 @@ const SongList = ({cover,artist,track} : songListProps) => {
       
      
     </div>
+  </div>
   )
 }
 

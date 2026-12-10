@@ -11,16 +11,16 @@ export const playlistData : song[] = [
         tracks: [
             { id: 1,
               name:'Weird Fish',
-              audio:'songs/radiohead/weird-fish.mp3',
+              audio:'/songs/radiohead/weird-fish.mp3',
             },
             { id: 2,
               name:'All I Need',
-              audio: 'songs/radiohead/all-i-need.mp3',
+              audio: '/songs/radiohead/all-i-need.mp3',
 
             },
             { id: 3,
               name:'Nude' ,
-              audio:'songs/radiohead/nude.mp3',
+              audio:'/songs/radiohead/nude.mp3',
             },
         ],
        
@@ -36,15 +36,15 @@ export const playlistData : song[] = [
          tracks: [
             { id: 1,
               name:'Crybaby',
-              audio:'songs/lilpeep/crybaby.mp3',
+              audio:'/songs/lilpeep/crybaby.mp3',
             },
             { id: 2,
               name:'Ghost Girl',
-              audio: 'songs/lilpeep/ghost-girl.mp3',
+              audio: '/songs/lilpeep/ghost-girl.mp3',
             },
             { id: 3,
               name:'Nineteen' ,
-              audio:'songs/lilpeep/nineteen.mp3',
+              audio:'/songs/lilpeep/nineteen.mp3',
             },
         ],
         positionAlbum:[0,0.7,0]
@@ -60,17 +60,17 @@ export const playlistData : song[] = [
          tracks: [
             { id: 1,
               name:'ADHD',
-              audio:'songs/mvshreghi/ADHD.mp3',
+              audio:'/songs/mvshreghi/ADHD.mp3',
               
             },
             { id: 2,
               name:'Anxiety',
-              audio:'songs/mvshreghi/anxiety.mp3',
+              audio:'/songs/mvshreghi/anxiety.mp3',
              
             },
             { id: 3,
               name:'Paranoid',
-              audio:'songs/mvshreghi/paranoid.mp3',
+              audio:'/songs/mvshreghi/paranoid.mp3',
               
             },
         ],
