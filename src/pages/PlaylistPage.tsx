@@ -5,7 +5,7 @@ import ResponsiveCamera from "../components/ResponsiveCamera"
 import Playlist from "../components/Playlist"
 import ListSong from "../components/SongList"
 import Waveform from "../components/Waveform"
-import { useRef } from "react"
+import { useRef, useState } from "react"
 
 
 
@@ -13,14 +13,19 @@ import { useRef } from "react"
 const PlaylistPage = () => {
   const { id } = useParams()
   const base = import.meta.env.BASE_URL
-    const audioRef = useRef<HTMLAudioElement>(null)
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const [currentAudio,setCurrentAudio] = useState("")
 
   const playlistFind = playlistData.find(song => song.artist === id)
   
   const handlePlay = (audio: string) => {
     if(!audioRef.current) return
+     
+     const src = `${base}${audio}`
+     
+     setCurrentAudio(src)
 
-    audioRef.current.src = `${base}${audio}`
+    audioRef.current.src = src
     audioRef.current.load()
     audioRef.current.play();
   }
@@ -50,7 +55,7 @@ const PlaylistPage = () => {
       </div>
         
      
-       <Waveform audioRef={audioRef} />
+       <Waveform audioRef={audioRef} src={currentAudio} />
    
     
        <ListSong 
