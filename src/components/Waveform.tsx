@@ -2,9 +2,10 @@ import { useState, type RefObject } from "react"
 
 type waveformProps = {
   audioRef: RefObject<HTMLAudioElement | null>
+  src: string
 }
 
-const Waveform = ({audioRef }: waveformProps) => {
+const Waveform = ({audioRef,src }: waveformProps) => {
 
 
   const [duration,setDuration] = useState(0)
