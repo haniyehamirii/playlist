@@ -1,59 +1,73 @@
-import { useState, type RefObject } from "react"
+
+import { useRef, useState, type RefObject } from "react"
+import useWaveform from "../hook/useWaveform"
 
 type waveformProps = {
   audioRef: RefObject<HTMLAudioElement | null>
   src: string
 }
 
-const Waveform = ({audioRef,src }: waveformProps) => {
-
-
-  const [duration,setDuration] = useState(0)
+const Waveform = ({ audioRef, src }: waveformProps) => {
+  const [duration, setDuration] = useState(0)
   const [currentTime, setCurrentTime] = useState(0)
 
-   const bars = [10, 20, 35, 15, 45, 30, 20, 40, 30, 20, 10]
+  const waveformRef = useRef<HTMLDivElement>(null)
 
-  const progress = duration ? (currentTime /  duration ) * 100 : 0
+  const { bars } = useWaveform(src)
 
-const playBars = Math.floor((progress / 100) * bars.length)
+  const progress = duration
+    ? (currentTime / duration) * 100
+    : 0
 
-  console.log({ duration, currentTime, progress, playBars })
+  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!waveformRef.current || !audioRef.current) return
 
+    const rect = waveformRef.current.getBoundingClientRect()
 
-  return (
-    <div className="flex items-center justify-center gap-1 rounded-full p-4">
-    
-      <audio ref={audioRef}
-       onLoadedMetadata={(e) => {
-        setDuration(e.currentTarget.duration)
-        setCurrentTime(0)
-       }}
-       onTimeUpdate={(e) => {
-        console.log(e.currentTarget.currentTime)
-        setCurrentTime(e.currentTarget.currentTime)
-       }}
-      />
+    const clickX = e.clientX - rect.left
 
-       
-    
-     {bars.map((height, index) => {
-  const fill = Math.min(
-    1,
-    Math.max(0, progress * bars.length - index)
-  ) * 100
+    const percentage = Math.max(
+      0,
+      Math.min(1, clickX / rect.width)
+    )
+
+    audioRef.current.currentTime = percentage * duration
+  }
 
   return (
-    <div
-      key={index}
-      style={{
-        height: `${height}px`,
-        background: `linear-gradient(to top, #ec4899 ${fill}%, #6b7280 ${fill}%)`
-      }}
-      className="w-2 rounded-full"
-    />
-  )
-})}
-    </div>
+   <div className="flex items-center justify-center px-4 py-3">
+  <div
+    ref={waveformRef}
+    onClick={handleSeek}
+    className="flex items-center gap-[2px] cursor-pointer"
+  >
+    {bars.map((height, index) => {
+      const barProgress = Math.min(
+        1,
+        Math.max(0, (progress / 100) * bars.length - index)
+      )
+
+      return (
+        <div
+          key={index}
+          style={{
+            height: `${height}px`,
+            background: `linear-gradient(to right,
+              #fffefe ${barProgress * 100}%,
+              #6b7280 ${barProgress * 100}%)`
+          }}
+          className="w-1 rounded-full"
+        />
+      )
+    })}
+  </div>
+
+  <audio
+    ref={audioRef}
+    onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+    onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+  />
+</div>
   )
 }
 

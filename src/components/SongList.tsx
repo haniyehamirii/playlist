@@ -28,7 +28,7 @@ const SongList = ({cover,artist,track ,title, onSelectSong} : songListProps) => 
         <h2 className="text-[14px] font-bold">{data.name}</h2>
         <span className="text-[11px] text-[#c5c3c3]">{artist}</span>
        </div>
-       <button onClick={() => onSelectSong(data.audio)}  className="absolute -right-10"><FaCirclePlay size={35} color="black"/></button>
+       <button onClick={() => onSelectSong(data.audio)} className="absolute -right-10"><FaCirclePlay size={35} color="black"/></button>
         
       </div>
 
