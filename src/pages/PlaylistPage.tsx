@@ -15,14 +15,14 @@ const PlaylistPage = () => {
   const base = import.meta.env.BASE_URL
   const audioRef = useRef<HTMLAudioElement>(null)
   const [currentAudio,setCurrentAudio] = useState("")
-
+  
   const playlistFind = playlistData.find(song => song.artist === id)
   
   const handlePlay = (audio: string) => {
     if(!audioRef.current) return
      
      const src = `${base}${audio}`
-     
+     console.log(src)
      setCurrentAudio(src)
 
     audioRef.current.src = src
