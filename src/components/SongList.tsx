@@ -1,5 +1,6 @@
 import type { track } from "../types/song"
 import { FaCirclePlay } from "react-icons/fa6";
+import { BsFillPauseCircleFill } from "react-icons/bs";
 
 type songListProps = {
   artist: string | undefined
@@ -7,10 +8,10 @@ type songListProps = {
   track: track[] | undefined
   title: string | undefined
   onSelectSong : (audio: string) => void
- 
+  playingSong: string
 }
 
-const SongList = ({cover,artist,track ,title, onSelectSong} : songListProps) => {
+const SongList = ({cover,artist,track ,title, onSelectSong, playingSong} : songListProps) => {
   return (
   <div className=" flex justify-center flex-col">
     
@@ -28,7 +29,10 @@ const SongList = ({cover,artist,track ,title, onSelectSong} : songListProps) => 
         <h2 className="text-[14px] font-bold">{data.name}</h2>
         <span className="text-[11px] text-[#c5c3c3]">{artist}</span>
        </div>
-       <button onClick={() => onSelectSong(data.audio)} className="absolute -right-10"><FaCirclePlay size={35} color="black"/></button>
+       <button onClick={() => onSelectSong(data.audio)} className="absolute -right-10">
+        {playingSong === data.audio ? <BsFillPauseCircleFill size={32} color="black" /> : <FaCirclePlay size={35} color="black"/>}
+      
+       </button>
         
       </div>
 
