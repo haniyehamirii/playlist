@@ -15,16 +15,19 @@ const PlaylistPage = () => {
   const base = import.meta.env.BASE_URL
   const audioRef = useRef<HTMLAudioElement>(null)
   const [currentAudio,setCurrentAudio] = useState("")
+  const[playingSong,setPlayingSong] = useState("")
+
   
   const playlistFind = playlistData.find(song => song.artist === id)
   
   const handlePlay = (audio: string) => {
     if(!audioRef.current) return
-     
-     const src = `${base}${audio}`
-     console.log(src)
-     setCurrentAudio(src)
 
+     const src = `${base}${audio}`
+
+     setPlayingSong(audio)
+     setCurrentAudio(src)
+     
     audioRef.current.src = src
     audioRef.current.load()
     audioRef.current.play();
@@ -43,7 +46,7 @@ const PlaylistPage = () => {
         </h3>
       </div>
     
-     <div className="w-full h-[36vh] shrink-0">
+     <div className="w-full h-[32vh] shrink-0">
        <Canvas>
          <ResponsiveCamera position={[0, 0, 4.5]} />
  
@@ -64,7 +67,7 @@ const PlaylistPage = () => {
         track={playlistFind?.tracks}
         title={playlistFind?.title}
         onSelectSong={handlePlay}
-       
+        playingSong={playingSong}
        />
     
 
