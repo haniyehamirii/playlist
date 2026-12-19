@@ -1,57 +1,67 @@
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
-const useAudioPlayer = (base: string) => {
+const useAudioPlayer = (base: string, waveformReadySrc: string) => {
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const [currentAudio, setCurrentAudio] = useState("")
   const [playingSong, setPlayingSong] = useState("")
   const [isPlaying, setIsPlaying] = useState(false)
+  const [pendingPlay, setPendingPlay] = useState(false)
 
   const playSong = (audio: string) => {
     const player = audioRef.current
-
     if (!player) return
 
-    // Same song: toggle play/pause
     if (playingSong === audio) {
       if (isPlaying) {
         player.pause()
       } else {
-        if (player.ended) {
-          player.currentTime = 0
-        }
-
+        if (player.ended) player.currentTime = 0
         player.play().catch(console.error)
       }
-
       return
     }
 
-    // Different song: load and play
-    const src = `${base}${audio}`
+    const src = `${base}${audio.replace(/^\//, "")}`
 
     setPlayingSong(audio)
     setCurrentAudio(src)
+    setPendingPlay(true)
     setIsPlaying(false)
 
     player.pause()
     player.src = src
     player.load()
-
-    player.play().catch(error => {
-      console.error("Audio playback failed:", error)
-      setIsPlaying(false)
-    })
   }
+
+  useEffect(() => {
+    const player = audioRef.current
+
+    if (!player || !pendingPlay || waveformReadySrc !== currentAudio) return
+
+    player.play()
+      .then(() => {
+        setIsPlaying(true)
+      })
+      .catch(error => {
+        console.error(error)
+        setIsPlaying(false)
+      })
+      .finally(() => {
+        setPendingPlay(false)
+      })
+
+  }, [pendingPlay, waveformReadySrc, currentAudio])
 
   return {
     audioRef,
     currentAudio,
     playingSong,
     isPlaying,
+    setIsPlaying,
     playSong,
-    setIsPlaying
+    pendingPlay
   }
 }
 

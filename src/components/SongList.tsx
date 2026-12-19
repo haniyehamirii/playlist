@@ -2,6 +2,8 @@
 import type { track } from "../types/song"
 import { FaCirclePlay } from "react-icons/fa6"
 import { BsFillPauseCircleFill } from "react-icons/bs"
+import { motion } from "motion/react"
+import { BsMusicNote } from "react-icons/bs";
 
 type songListProps = {
   artist: string | undefined
@@ -11,6 +13,8 @@ type songListProps = {
   onSelectSong: (audio: string) => void
   playingSong: string
   isPlaying: boolean
+  isLoading: boolean
+  pendingPlay: boolean
 }
 
 const SongList = ({
@@ -20,7 +24,10 @@ const SongList = ({
   title,
   onSelectSong,
   playingSong,
-  isPlaying
+  isPlaying,
+  isLoading,
+  pendingPlay
+
 }: songListProps) => {
 
   return (
@@ -64,11 +71,23 @@ const SongList = ({
                 ? `Pause ${data.name}`
                 : `Play ${data.name}`}
             >
-              {playingSong === data.audio && isPlaying
-                ? <BsFillPauseCircleFill size={32} color="black" />
-                : <FaCirclePlay size={35} color="black" />
-              }
-            </button>
+              
+          
+            {playingSong === data.audio && (isLoading || pendingPlay) ? (
+              <motion.div
+                 className="bg-black rounded-full w-8 h-8 flex items-center justify-center"
+                animate={{ y: [-1, 2, -2] }}
+                transition={{ repeat: Infinity, duration: 0.8 }}
+                >
+                 <BsMusicNote size={19} color="white" />
+                </motion.div>
+               ) : playingSong === data.audio && isPlaying ? (
+                  <BsFillPauseCircleFill size={32} color="black" />
+               ) : (
+                <FaCirclePlay size={35} color="black" />
+             )}
+
+          </button>
 
           </div>
 

@@ -1,4 +1,5 @@
 
+import { useEffect, useState } from "react"
 import { useParams } from "react-router"
 import { playlistData } from "../data/playlistData"
 import { Canvas } from "@react-three/fiber"
@@ -9,10 +10,13 @@ import SongList from "../components/SongList"
 import Waveform from "../components/Waveform"
 
 import useAudioPlayer from "../hooks/useAudioPlayer"
+import useWaveform from "../hooks/useWaveform"
 
 const PlaylistPage = () => {
   const { id } = useParams()
   const base = import.meta.env.BASE_URL
+
+  const [waveformReadySrc, setWaveformReadySrc] = useState("")
 
   const {
     audioRef,
@@ -20,15 +24,27 @@ const PlaylistPage = () => {
     playingSong,
     isPlaying,
     playSong,
-    setIsPlaying
-  } = useAudioPlayer(base)
+    setIsPlaying,
+    pendingPlay
+  } = useAudioPlayer(base, waveformReadySrc)
+
+
+   const { bars, loadedSrc, isLoading } = useWaveform(currentAudio) 
+
+
+ useEffect(() => {
+    if (loadedSrc) {
+      setWaveformReadySrc(loadedSrc)
+    }
+  }, [loadedSrc, setWaveformReadySrc])
 
   const playlistFind = playlistData.find(
     song => song.artist === id
   )
 
   return (
-    <div className="flex items-center pt-8 flex-col min-[500px]:gap-8 w-full bg-black">
+    <div className="bg-black min-h-screen pb-8">
+     <div className="flex items-center pt-8 flex-col min-[500px]:gap-8 w-full">
 
       <div className="flex items-center gap-1 bg-white rounded-full p-1 pr-4">
         <img
@@ -49,13 +65,16 @@ const PlaylistPage = () => {
           <ambientLight intensity={1.5} />
           <directionalLight position={[3, 8, 5]} intensity={2} />
 
-          <TorusCaver isPlaying={isPlaying} cover={`${base}${playlistFind?.coverSong}`} />
+          <TorusCaver
+            isPlaying={isPlaying}
+            cover={`${base}${playlistFind?.coverSong}`}
+          />
         </Canvas>
       </div>
 
       <Waveform
         audioRef={audioRef}
-        src={currentAudio}
+        bars={bars}
         onPlayingChange={setIsPlaying}
         isPlaying={isPlaying}
       />
@@ -68,8 +87,11 @@ const PlaylistPage = () => {
         onSelectSong={playSong}
         playingSong={playingSong}
         isPlaying={isPlaying}
+        isLoading={isLoading}
+        pendingPlay={pendingPlay}
       />
 
+     </div>
     </div>
   )
 }
