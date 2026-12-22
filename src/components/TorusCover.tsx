@@ -1,13 +1,26 @@
 
 import { useTexture } from "@react-three/drei"
 import { useFrame } from "@react-three/fiber"
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import * as THREE from "three";
 
-const TorusCaver = ({ cover, isPlaying}: { cover: string, isPlaying: boolean }) => {
+type TorusCover = {
+  cover: string
+  isPlaying: boolean
+  loadedSrc: string
+}
+
+const TorusCover = ({ cover, isPlaying, loadedSrc}: TorusCover) => {
   const coverSong = useTexture(cover)
   const torusRef = useRef<THREE.Mesh>(null)
   
+  useEffect(() => {
+    if (!torusRef.current) return
+
+    torusRef.current.rotation.y = 0
+  }, [loadedSrc])
+
+
   useFrame((state,delta) => {
    if(!torusRef.current || !isPlaying) return
     
@@ -28,4 +41,4 @@ const TorusCaver = ({ cover, isPlaying}: { cover: string, isPlaying: boolean }) 
   )
 }
 
-export default TorusCaver
+export default TorusCover

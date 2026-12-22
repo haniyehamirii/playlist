@@ -1,5 +1,5 @@
 
-import { useRef, useState, type RefObject } from "react"
+import { useEffect, useRef, useState, type RefObject } from "react"
 import { formatTime } from "../helper/helper"
 import { motion } from "motion/react"
 
@@ -9,6 +9,8 @@ type waveformProps = {
   bars:number[]
   onPlayingChange: (playing: boolean) => void
   isPlaying: boolean
+  onWaveFormReady: (src: string) => void
+  loadedSrc: string
 }
 
 const Waveform = ({
@@ -16,6 +18,8 @@ const Waveform = ({
   bars,
   onPlayingChange,
   isPlaying,
+  onWaveFormReady,
+  loadedSrc
 }: waveformProps) => {
 
   const [duration, setDuration] = useState(0)
@@ -23,6 +27,11 @@ const Waveform = ({
 
   const waveformRef = useRef<HTMLDivElement>(null)
 
+  useEffect(() => {
+    if(loadedSrc) {
+      onWaveFormReady(loadedSrc)
+    }
+  },[loadedSrc,onWaveFormReady])
  
   const progress = duration ? (currentTime / duration) * 100 : 0
 
@@ -37,8 +46,12 @@ const Waveform = ({
   }
 
   return (
-    <div className="flex flex-col items-center justify-center gap-2 -translate-y-5 min-[600px]:translate-0 max-[500px]:pb-7">
-      <div className="relative">
+    <div className="flex flex-col items-center justify-center gap-2 max-[500px]:pb-7">
+      <motion.div 
+        key={loadedSrc}
+        initial={{opacity:0, x:-5}}
+        animate={{opacity:1, x:0}}
+        transition={{ duration: 0.5}}  className="relative">
         <div
           ref={waveformRef}
           onPointerDown={(e) => {
@@ -50,7 +63,7 @@ const Waveform = ({
               handleSeek(e)
             }
           }}
-          className="flex items-center gap-[2px] cursor-grab active:cursor-grabbing touch-none" 
+          className="flex items-center gap-[2px] touch-none" 
         >
           {bars.map((height, index) => {
             const barProgress = Math.min(
@@ -91,7 +104,7 @@ const Waveform = ({
             </span>
           </div>
         )}
-      </div>
+      </motion.div>
 
       <audio
         ref={audioRef}

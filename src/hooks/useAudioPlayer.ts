@@ -6,12 +6,15 @@ const useAudioPlayer = (base: string, waveformReadySrc: string) => {
 
   const [currentAudio, setCurrentAudio] = useState("")
   const [playingSong, setPlayingSong] = useState("")
+  const [songId,setSongId] = useState<number | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [pendingPlay, setPendingPlay] = useState(false)
 
-  const playSong = (audio: string) => {
+  const playSong = (audio: string, id: number) => {
     const player = audioRef.current
     if (!player) return
+     
+   
 
     if (playingSong === audio) {
       if (isPlaying) {
@@ -24,10 +27,11 @@ const useAudioPlayer = (base: string, waveformReadySrc: string) => {
     }
 
     const src = `${base}${audio.replace(/^\//, "")}`
-
+    
     setPlayingSong(audio)
     setCurrentAudio(src)
     setPendingPlay(true)
+    setSongId(id)
     setIsPlaying(false)
 
     player.pause()
@@ -61,7 +65,8 @@ const useAudioPlayer = (base: string, waveformReadySrc: string) => {
     isPlaying,
     setIsPlaying,
     playSong,
-    pendingPlay
+    pendingPlay,
+    songId
   }
 }
 
