@@ -23,7 +23,7 @@ const ResponsiveCamera = ({
       ref={cameraRef}
       makeDefault
       position={position}
-      fov={isPhone ? 70 : 45}
+      fov={isPhone ? 55 : 45}
     />
   )
 }

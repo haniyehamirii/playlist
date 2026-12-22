@@ -8,7 +8,7 @@ import Nav from "../components/Nav"
 const AlbumPage = () => {
   const base = import.meta.env.BASE_URL
   return (
-    <div className="h-screen w-screen">
+    <div className="h-screen overflow-hidden">
       <Nav />
       <Canvas>
          <ResponsiveCamera position={[3.4,3.2,5]}/>
