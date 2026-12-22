@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { BiSolidAlbum } from "react-icons/bi";
 const Nav = () => {
   return (

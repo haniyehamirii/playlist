@@ -3,14 +3,14 @@ import type { track } from "../types/song"
 import { FaCirclePlay } from "react-icons/fa6"
 import { BsFillPauseCircleFill } from "react-icons/bs"
 import { motion } from "motion/react"
-import { BsMusicNote } from "react-icons/bs";
+import { FaLinesLeaning } from "react-icons/fa6";
 
 type songListProps = {
   artist: string | undefined
   cover: string
   track: track[] | undefined
   title: string | undefined
-  onSelectSong: (audio: string) => void
+  onSelectSong: (audio: string, id:number) => void
   playingSong: string
   isPlaying: boolean
   isLoading: boolean
@@ -33,7 +33,7 @@ const SongList = ({
   return (
     <div className="flex justify-center flex-col">
 
-      <div className="flex items-center justify-center pb-7">
+      <div  className="flex items-center justify-center pb-7">
         <h2 className="text-black rounded-full w-33 p-3 text-[14px] font-bold text-center bg-[#ffffff]">
           {title}
         </h2>
@@ -54,18 +54,22 @@ const SongList = ({
               className="rounded-full w-10 h-10"
             />
 
-            <div className="flex flex-col">
-              <h2 className="text-[14px] font-bold">
+            <motion.div initial={{opacity:0, x:-5}}
+               animate={{opacity:1, x:0}}
+               transition={{duration:0.8}}  className="flex flex-col">
+              <h2
+               
+              className="text-[14px] font-bold">
                 {data.name}
               </h2>
 
               <span className="text-[11px] text-[#c5c3c3]">
                 {artist}
               </span>
-            </div>
+            </motion.div>
 
             <button
-              onClick={() => onSelectSong(data.audio)}
+              onClick={() => onSelectSong(data.audio,data.id)}
               className="absolute -right-10"
               aria-label={playingSong === data.audio && isPlaying
                 ? `Pause ${data.name}`
@@ -74,13 +78,16 @@ const SongList = ({
               
           
             {playingSong === data.audio && (isLoading || pendingPlay) ? (
-              <motion.div
-                 className="bg-black rounded-full w-8 h-8 flex items-center justify-center"
-                animate={{ y: [-1, 2, -2] }}
-                transition={{ repeat: Infinity, duration: 0.8 }}
+              <div
+                 className="bg-black rounded-full w-8.5 h-8.5 flex items-center justify-center"
                 >
-                 <BsMusicNote size={19} color="white" />
-                </motion.div>
+                 <motion.div
+                   animate={{ x: [-0.6, 1, -0.7] }}
+                   transition={{ repeat: Infinity, duration: 0.8 }}
+                   >
+                    <FaLinesLeaning size={15} color="white" />
+                  </motion.div>
+                </div>
                ) : playingSong === data.audio && isPlaying ? (
                   <BsFillPauseCircleFill size={32} color="black" />
                ) : (
