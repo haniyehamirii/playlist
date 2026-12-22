@@ -21,7 +21,7 @@ const TorusCover = ({ cover, isPlaying, loadedSrc}: TorusCover) => {
   }, [loadedSrc])
 
 
-  useFrame((state,delta) => {
+  useFrame((_,delta) => {
    if(!torusRef.current || !isPlaying) return
     
    torusRef.current.rotation.y += delta * 0.6
