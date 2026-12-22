@@ -47,10 +47,7 @@ const PlaylistPage = () => {
      <div className="flex items-center pt-8 flex-col min-[500px]:gap-8 w-full">
 
       <div className="flex items-center gap-1 bg-white rounded-full p-1 pr-4">
-        <motion.img
-         initial={{opacity:0, x:-2}}
-         animate={{opacity:1, x:0}}
-         transition={{duration:0.8}}
+        <img
           className="w-8.5 h-8.5 rounded-full"
           src={`${base}${playlistFind?.artistPic}`}
           alt={playlistFind?.artist}
