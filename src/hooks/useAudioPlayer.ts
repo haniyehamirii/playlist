@@ -12,26 +12,34 @@ const useAudioPlayer = (base: string) => {
 
   const playSong = (audio: string, id: number) => {
     const player = audioRef.current
+
     if (!player) return
 
     if (playingSong === audio) {
       if (isPlaying) {
         player.pause()
       } else {
-        if (player.ended) player.currentTime = 0
+        if (player.ended) {
+          player.currentTime = 0
+        }
 
         setPendingPlay(true)
 
         player.play()
-          .catch(console.error)
-          .finally(() => setPendingPlay(false))
+          .catch(error => {
+            console.error("Playback error:", error)
+          })
+          .finally(() => {
+            setPendingPlay(false)
+          })
       }
 
       return
     }
 
-  
-    const src = `${base}${audio}`
+    const cleanBase = base.endsWith("/") ? base : `${base}/`
+    const cleanAudio = audio.replace(/^\/+/, "")
+    const src = `${cleanBase}${cleanAudio}`
 
     setPlayingSong(audio)
     setCurrentAudio(src)
@@ -42,11 +50,11 @@ const useAudioPlayer = (base: string) => {
     player.pause()
     player.src = src
     player.currentTime = 0
+    player.load()
 
-    
     player.play()
       .catch(error => {
-        console.error(error)
+        console.error("Playback error:", error)
         setIsPlaying(false)
       })
       .finally(() => {
