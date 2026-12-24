@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router"
 import { playlistData } from "../data/playlistData"
 import { Canvas } from "@react-three/fiber"
 import { motion } from "motion/react"
+import { HiArrowCircleLeft } from "react-icons/hi";
 
 import ResponsiveCamera from "../components/ResponsiveCamera"
 import TorusCaver from "../components/TorusCover"
@@ -15,7 +16,7 @@ import useWaveform from "../hooks/useWaveform"
 const PlaylistPage = () => {
   const { id } = useParams()
   const base = import.meta.env.BASE_URL
-
+  const navigate = useNavigate()
   const {
     audioRef,
     currentAudio,
@@ -28,7 +29,7 @@ const PlaylistPage = () => {
   } = useAudioPlayer(base)
 
   const { bars, loadedSrc} = useWaveform(currentAudio)
-
+  
   const playlistFind = playlistData.find(
     song => song.artist === id
   )
@@ -43,9 +44,11 @@ const PlaylistPage = () => {
   )
 
   return (
-    <div className="bg-black min-h-screen pb-8">
-      <div className="flex items-center pt-8 flex-col min-[500px]:gap-8 w-full">
-        
+    <div className=" bg-black min-h-screen pb-8">
+        <button className="p-4" onClick={()=> navigate('/')}>
+          <HiArrowCircleLeft size={34} color="#f7f7f7" />
+        </button>
+      <div className="flex items-center flex-col min-[500px]:gap-8 w-full -mt-3"> 
         <div className="flex items-center gap-1 bg-white rounded-full p-1 pr-4">
           <img
             className="w-8.5 h-8.5 rounded-full"
