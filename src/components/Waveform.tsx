@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState, type RefObject } from "react"
+import { useRef, useState, type RefObject } from "react"
 import { formatTime } from "../helper/helper"
 import { motion } from "motion/react"
 
@@ -115,7 +115,7 @@ const Waveform = ({
 
       <audio
         ref={audioRef}
-        preload="metadata"
+        preload="auto"
         onLoadedMetadata={(e) => {
           setDuration(e.currentTarget.duration)
           setCurrentTime(0)

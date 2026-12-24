@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router"
 import { playlistData } from "../data/playlistData"
 import { Canvas } from "@react-three/fiber"
 import { motion } from "motion/react"
-import { HiArrowCircleLeft } from "react-icons/hi";
+import { HiArrowCircleLeft } from "react-icons/hi"
 
 import ResponsiveCamera from "../components/ResponsiveCamera"
 import TorusCaver from "../components/TorusCover"
@@ -17,6 +17,12 @@ const PlaylistPage = () => {
   const { id } = useParams()
   const base = import.meta.env.BASE_URL
   const navigate = useNavigate()
+
+  const assetUrl = (path?: string) => {
+    if (!path) return ""
+    return `${base}${path.replace(/^\/+/, "")}`
+  }
+
   const {
     audioRef,
     currentAudio,
@@ -28,40 +34,41 @@ const PlaylistPage = () => {
     songId
   } = useAudioPlayer(base)
 
-  const { bars, loadedSrc} = useWaveform(currentAudio)
-  
+  const { bars, loadedSrc } = useWaveform(currentAudio)
+
   const playlistFind = playlistData.find(
     song => song.artist === id
   )
-
-  console.log(
-  "Image URL:",
-  `${base}${playlistFind?.coverSong}`
-)
 
   const trackFind = playlistFind?.tracks.find(
     data => data.id === songId
   )
 
   return (
-    <div className=" bg-black min-h-screen pb-8">
-        <button className="p-4" onClick={()=> navigate('/')}>
-          <HiArrowCircleLeft size={34} color="#f7f7f7" />
-        </button>
-      <div className="flex items-center flex-col min-[500px]:gap-8 w-full -mt-3"> 
+    <div className="bg-black min-h-screen pb-8">
+
+      <button className="p-4" onClick={() => navigate("/")}>
+        <HiArrowCircleLeft size={34} color="#f7f7f7" />
+      </button>
+
+      <div className="flex items-center flex-col min-[500px]:gap-8 w-full -mt-3">
+
         <div className="flex items-center gap-1 bg-white rounded-full p-1 pr-4">
+
           <img
             className="w-8.5 h-8.5 rounded-full"
-            src={`${base}${playlistFind?.artistPic}`}
+            src={assetUrl(playlistFind?.artistPic)}
             alt={playlistFind?.artist}
           />
 
           <h3 className="font-bold text-[14px] text-black">
             {playlistFind?.artist}
           </h3>
+
         </div>
 
         <div className="w-full h-[32vh] shrink-0">
+
           <Canvas>
             <ResponsiveCamera position={[0, 0, 4.5]} />
 
@@ -71,13 +78,16 @@ const PlaylistPage = () => {
             <TorusCaver
               isPlaying={isPlaying}
               loadedSrc={loadedSrc}
-              cover={`${base}${playlistFind?.coverSong}`}
+              cover={assetUrl(playlistFind?.coverSong)}
             />
+
           </Canvas>
+
         </div>
 
-        {playingSong && !pendingPlay && (
+        {playingSong && (
           <motion.div
+            key={playingSong}
             initial={{ opacity: 0, x: 5 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
@@ -98,7 +108,7 @@ const PlaylistPage = () => {
         />
 
         <SongList
-          cover={`${base}${playlistFind?.coverSong}`}
+          cover={assetUrl(playlistFind?.coverAlbum)}
           artist={playlistFind?.artist}
           track={playlistFind?.tracks}
           title={playlistFind?.title}
