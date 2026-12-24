@@ -8,7 +8,6 @@ type waveformProps = {
   bars: number[]
   onPlayingChange: (playing: boolean) => void
   isPlaying: boolean
-  loadedSrc: string
 }
 
 const Waveform = ({
@@ -16,7 +15,6 @@ const Waveform = ({
   bars,
   onPlayingChange,
   isPlaying,
-  loadedSrc
 }: waveformProps) => {
 
   const [duration, setDuration] = useState(0)
@@ -46,7 +44,6 @@ const Waveform = ({
     <div className="flex flex-col items-center justify-center gap-2 max-[500px]:pb-7">
 
       <motion.div
-        key={loadedSrc}
         initial={{ opacity: 0, x: -5 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.5 }}
