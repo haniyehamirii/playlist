@@ -49,7 +49,7 @@ const SongList = ({
             <img
               src={cover}
               alt={data.name}
-              className="rounded-full w-10 h-10"
+              className="w-10 h-10"
             />
 
             <motion.div initial={{opacity:0, x:-5}}

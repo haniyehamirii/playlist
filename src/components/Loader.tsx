@@ -8,7 +8,7 @@ const Loader = () => {
      animate={{y:[-4,4,6,-4]}}
      transition={{repeat:Infinity, duration:0.8}}
     >
-      <BiSolidAlbum  size={35} color="#000000bd"/>
+      <BiSolidAlbum  size={35} color="#000000"/>
     </motion.div>
   )
 }
