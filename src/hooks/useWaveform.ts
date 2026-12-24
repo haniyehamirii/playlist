@@ -18,6 +18,7 @@ const useWaveform = (src: string) => {
       setLoadedSrc("")
 
       try {
+       
         const response = await fetch(src)
 
         if (!response.ok) {
@@ -27,10 +28,9 @@ const useWaveform = (src: string) => {
         const buffer = await response.arrayBuffer()
 
         context = new AudioContext()
-
         const decoded = await context.decodeAudioData(buffer)
         const data = decoded.getChannelData(0)
-
+  
         const count = 40
         const size = Math.floor(data.length / count)
 

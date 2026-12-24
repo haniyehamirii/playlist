@@ -13,7 +13,6 @@ type songListProps = {
   onSelectSong: (audio: string, id:number) => void
   playingSong: string
   isPlaying: boolean
-  isLoading: boolean
   pendingPlay: boolean
 }
 
@@ -25,7 +24,6 @@ const SongList = ({
   onSelectSong,
   playingSong,
   isPlaying,
-  isLoading,
   pendingPlay
 
 }: songListProps) => {
@@ -77,7 +75,7 @@ const SongList = ({
             >
               
           
-            {playingSong === data.audio && (isLoading || pendingPlay) ? (
+            {playingSong === data.audio && pendingPlay ? (
               <div
                  className="bg-black rounded-full w-8.5 h-8.5 flex items-center justify-center"
                 >
