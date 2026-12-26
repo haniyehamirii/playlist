@@ -1,9 +1,8 @@
-
 import type { track } from "../types/song"
 import { FaCirclePlay } from "react-icons/fa6"
 import { BsFillPauseCircleFill } from "react-icons/bs"
 import { motion } from "motion/react"
-import { FaLinesLeaning } from "react-icons/fa6";
+
 
 type songListProps = {
   artist: string | undefined
@@ -11,9 +10,8 @@ type songListProps = {
   track: track[] | undefined
   title: string | undefined
   onSelectSong: (audio: string, id:number) => void
-  playingSong: string
+  selectedAudio:string
   isPlaying: boolean
-  pendingPlay: boolean
 }
 
 const SongList = ({
@@ -22,10 +20,8 @@ const SongList = ({
   track,
   title,
   onSelectSong,
-  playingSong,
+  selectedAudio,
   isPlaying,
-  pendingPlay
-
 }: songListProps) => {
 
   return (
@@ -49,7 +45,7 @@ const SongList = ({
             <img
               src={cover}
               alt={data.name}
-              className="w-10 h-10"
+              className="rounded-full w-10 h-10"
             />
 
             <motion.div initial={{opacity:0, x:-5}}
@@ -68,31 +64,15 @@ const SongList = ({
 
             <button
               onClick={() => onSelectSong(data.audio,data.id)}
-              className="absolute -right-10"
-              aria-label={playingSong === data.audio && isPlaying
-                ? `Pause ${data.name}`
-                : `Play ${data.name}`}
-            >
+              className="absolute -right-10">
               
-          
-            {playingSong === data.audio && pendingPlay ? (
-              <div
-                 className="bg-black rounded-full w-8.5 h-8.5 flex items-center justify-center"
-                >
-                 <motion.div
-                   animate={{ x: [-0.6, 1, -0.7] }}
-                   transition={{ repeat: Infinity, duration: 0.8 }}
-                   >
-                    <FaLinesLeaning size={15} color="white" />
-                  </motion.div>
-                </div>
-               ) : playingSong === data.audio && isPlaying ? (
-                  <BsFillPauseCircleFill size={32} color="black" />
-               ) : (
+             {selectedAudio === data.audio && isPlaying ? 
+                <BsFillPauseCircleFill size={32} color="black" />
+                : 
                 <FaCirclePlay size={35} color="black" />
-             )}
+              }
 
-          </button>
+            </button>
 
           </div>
 

@@ -1,21 +1,19 @@
-
 import { useRef, useState } from "react"
 
 const useAudioPlayer = (base: string) => {
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const [currentAudio, setCurrentAudio] = useState("")
-  const [playingSong, setPlayingSong] = useState("")
-  const [songId, setSongId] = useState<number | null>(null)
+  const [currentAudioSrc, setCurrentAudioSrc] = useState("")
+  const [selectedAudio, setSelectedAudio] = useState("")
+  const [currentSongId, setCurrentSongId] = useState<number | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [pendingPlay, setPendingPlay] = useState(false)
 
   const playSong = (audio: string, id: number) => {
     const player = audioRef.current
 
     if (!player) return
 
-    if (playingSong === audio) {
+    if (selectedAudio === audio) {
       if (isPlaying) {
         player.pause()
       } else {
@@ -23,54 +21,40 @@ const useAudioPlayer = (base: string) => {
           player.currentTime = 0
         }
 
-        setPendingPlay(true)
-
-        player.play()
-          .catch(error => {
-            console.error("Playback error:", error)
-          })
-          .finally(() => {
-            setPendingPlay(false)
-          })
+        player.play().catch(error => {
+          console.error("Playback error:", error)
+        })
       }
 
       return
     }
 
-    const cleanBase = base.endsWith("/") ? base : `${base}/`
-    const cleanAudio = audio.replace(/^\/+/, "")
-    const src = `${cleanBase}${cleanAudio}`
+    const src = `${base}${audio}`
 
-    setPlayingSong(audio)
-    setCurrentAudio(src)
-    setSongId(id)
+    setSelectedAudio(audio)
+    setCurrentAudioSrc(src)
+    setCurrentSongId(id)
     setIsPlaying(false)
-    setPendingPlay(true)
 
     player.pause()
     player.src = src
     player.currentTime = 0
     player.load()
 
-    player.play()
-      .catch(error => {
-        console.error("Playback error:", error)
-        setIsPlaying(false)
-      })
-      .finally(() => {
-        setPendingPlay(false)
-      })
+    player.play().catch(error => {
+      console.error("Playback error:", error)
+      setIsPlaying(false)
+    })
   }
 
   return {
     audioRef,
-    currentAudio,
-    playingSong,
+    currentAudioSrc,
+    selectedAudio,
     isPlaying,
     setIsPlaying,
     playSong,
-    pendingPlay,
-    songId
+    currentSongId
   }
 }
 

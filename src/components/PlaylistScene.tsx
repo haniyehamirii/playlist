@@ -4,13 +4,13 @@ import TorusCaver from "./TorusCover"
 
 type PlaylistSceneProps = {
   isPlaying: boolean
-  currentAudio: string
+  currentAudioSrc: string
   cover: string
 }
 
 const PlaylistScene = ({
   isPlaying,
-  currentAudio,
+  currentAudioSrc,
   cover
 }: PlaylistSceneProps) => {
   return (
@@ -23,7 +23,7 @@ const PlaylistScene = ({
 
         <TorusCaver
           isPlaying={isPlaying}
-          loadedSrc={currentAudio}
+          currentAudioSrc={currentAudioSrc}
           cover={cover}
         />
       </Canvas>
