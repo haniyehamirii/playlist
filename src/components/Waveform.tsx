@@ -1,5 +1,5 @@
 
-import { useRef, useState, type RefObject } from "react"
+import {useRef, useState, type RefObject } from "react"
 import { formatTime } from "../helper/helper"
 import { motion } from "motion/react"
 
@@ -120,6 +120,10 @@ const Waveform = ({
         onTimeUpdate={(e) => {
           setCurrentTime(e.currentTarget.currentTime)
         }}
+        onEmptied={() => {
+        setCurrentTime(0)
+        setDuration(0)
+         }}
         onPlay={() => onPlayingChange(true)}
         onPause={() => onPlayingChange(false)}
         onEnded={() => onPlayingChange(false)}

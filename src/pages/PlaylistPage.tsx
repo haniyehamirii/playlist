@@ -18,23 +18,22 @@ const PlaylistPage = () => {
 
   const {
     audioRef,
-    currentAudio,
-    playingSong,
+    currentAudioSrc,
+    selectedAudio,
     isPlaying,
     playSong,
     setIsPlaying,
-    pendingPlay,
-    songId
+    currentSongId
   } = useAudioPlayer(base)
 
-  const { bars} = useWaveform(currentAudio)
+  const { bars} = useWaveform(currentAudioSrc)
 
   const playlistFind = playlistData.find(
     song => song.artist === id
   )
 
   const trackFind = playlistFind?.tracks.find(
-    data => data.id === songId
+    data => data.id === currentSongId
   )
 
   return (
@@ -48,13 +47,13 @@ const PlaylistPage = () => {
       <div className="flex items-center flex-col min-[500px]:gap-8 w-full -mt-3">
         <PlaylistScene
           isPlaying={isPlaying}
-          currentAudio={currentAudio}
+          currentAudioSrc={currentAudioSrc}
           cover={`${base}${playlistFind?.coverSong}`}
          />
 
-        {playingSong && (
+        {selectedAudio && (
           <motion.div
-            key={playingSong}
+            key={selectedAudio}
             initial={{ opacity: 0, x: 5 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
@@ -71,18 +70,16 @@ const PlaylistPage = () => {
           bars={bars}
           onPlayingChange={setIsPlaying}
           isPlaying={isPlaying}
-          
         />
 
         <SongList
-          cover={`${base}${playlistFind?.coverSong}`}
+          cover={`${base}${playlistFind?.coverAlbum}`}
           artist={playlistFind?.artist}
           track={playlistFind?.tracks}
           title={playlistFind?.title}
           onSelectSong={playSong}
-          playingSong={playingSong}
+          selectedAudio={selectedAudio}
           isPlaying={isPlaying}
-          pendingPlay={pendingPlay}
         />
 
       </div>

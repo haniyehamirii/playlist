@@ -7,13 +7,13 @@ import * as THREE from "three"
 type TorusCover = {
   cover: string
   isPlaying: boolean
-  loadedSrc: string
+  currentAudioSrc: string
 }
 
 const TorusCover = ({
   cover,
   isPlaying,
-  loadedSrc
+  currentAudioSrc
 }: TorusCover) => {
 
   const coverSong = useTexture(cover)
@@ -24,7 +24,7 @@ const TorusCover = ({
 
     torusRef.current.rotation.y = 0
 
-  }, [loadedSrc])
+  }, [currentAudioSrc])
 
   useFrame((_, delta) => {
     if (!torusRef.current || !isPlaying) return
